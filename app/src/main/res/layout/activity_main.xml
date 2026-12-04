@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f4f4f9"
+    tools:context=".MainActivity"
+    tools:ignore="MissingDefaultResource">
+
+    <!-- Header Section -->
+    <TextView
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="91dp"
+        android:background="#007bff"
+        android:gravity="center"
+        android:padding="20dp"
+        android:text="Money Management Calculator"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- Title Section -->
+    <TextView
+        android:id="@+id/center_title"
+        android:layout_width="match_parent"
+        android:layout_height="49dp"
+        android:layout_marginTop="95dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:text="Choose a Calculator"
+        android:textColor="#007bff"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <!-- Scrollable Container for Buttons and Calculators -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/center_title"
+        android:layout_above="@id/footer"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Button Grid for Calculators -->
+            <GridLayout
+                android:id="@+id/calculator_list"
+                android:layout_width="match_parent"
+                android:layout_height="270dp"
+                android:columnCount="2"
+                android:padding="10dp"
+                android:rowCount="3">
+
+                <!-- SIP Calculator Button -->
+                <Button
+                    android:id="@+id/btn_sip_calculator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_rowWeight="1"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:backgroundTint="#32CD32"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:minHeight="60dp"
+                    android:text="SIP Calculator"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+                <!-- EMI Calculator Button -->
+                <Button
+                    android:id="@+id/btn_emi_calculator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_rowWeight="1"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:backgroundTint="#32CD32"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:minHeight="60dp"
+                    android:text="EMI Calculator"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+                <!-- Lumpsum Calculator Button -->
+                <Button
+                    android:id="@+id/btn_lumpsum_calculator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_rowWeight="1"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:backgroundTint="#32CD32"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:minHeight="60dp"
+                    android:text="Lumpsum Calculator"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+                <!-- FD Calculator Button -->
+                <Button
+                    android:id="@+id/btn_fd_calculator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_rowWeight="1"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:backgroundTint="#32CD32"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:minHeight="60dp"
+                    android:text="FD Calculator"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+                <!-- Monthly Withdrawals Calculator Button -->
+                <Button
+                    android:id="@+id/btn_withdrawal_calculator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_rowWeight="1"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:backgroundTint="#32CD32"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:minHeight="60dp"
+                    android:text="Monthly Withdrawals Calculator"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+                <!-- Loan Repayment Calculator Button -->
+                <Button
+                    android:id="@+id/btn_debt_repayment_calculator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_rowWeight="1"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:backgroundTint="#32CD32"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:minHeight="60dp"
+                    android:text="Loan Repayment Calculator"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+            </GridLayout>
+
+            <!-- Calculator Container -->
+            <ScrollView
+                android:id="@+id/calculator_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- SIP Calculator Section -->
+                    <LinearLayout
+                        android:id="@+id/sip_calculator_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SIP Calculator"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="8dp" />
+
+                        <EditText
+                            android:id="@+id/sip_amount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Monthly SIP Amount"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/sip_rate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Annual Interest Rate (%)"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/sip_years"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Tenure in Years"
+                            android:inputType="number" />
+
+                        <Button
+                            android:id="@+id/calculate_sip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calculate Maturity Amount"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/sip_result"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Result will appear here"
+                            android:layout_marginTop="8dp"
+                            android:textSize="24sp"/>
+                    </LinearLayout>
+
+                    <!-- EMI Calculator Section -->
+                    <LinearLayout
+                        android:id="@+id/emi_calculator_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Loan EMI Calculator"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="16dp" />
+
+                        <EditText
+                            android:id="@+id/loan_amount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter Loan Amount (Principal)"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/loan_rate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Annual Interest Rate (%)"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/loan_years"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter Loan Tenure in Years"
+                            android:inputType="number" />
+
+                        <Button
+                            android:id="@+id/calculate_emi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calculate EMI"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/emi_result"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="EMI Result will appear here"
+                            android:textSize="24sp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+
+                    <!-- Lumpsum Calculator Section -->
+                    <LinearLayout
+                        android:id="@+id/lumpsum_calculator_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lumpsum Calculator"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="16dp" />
+
+                        <EditText
+                            android:id="@+id/lumpsum_amount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Investment Amount"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/lumpsum_rate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Annual Interest Rate (%)"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/lumpsum_years"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Duration (Years)"
+                            android:inputType="number" />
+
+                        <Button
+                            android:id="@+id/calculate_lumpsum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calculate Maturity Amount"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/lumpsum_result"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lumpsum Result will appear here"
+                            android:textSize="24sp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+
+                    <!-- FD Calculator Section -->
+                    <LinearLayout
+                        android:id="@+id/fd_calculator_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="FD Calculator"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="16dp" />
+
+                        <EditText
+                            android:id="@+id/fd_amount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Deposit Amount"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/fd_rate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Annual Interest Rate (%)"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/fd_years"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Duration (Years)"
+                            android:inputType="number" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Choose Calculation Frequency"
+                            android:textSize="16sp"
+                            android:layout_marginTop="16dp" />
+
+                        <RadioGroup
+                            android:id="@+id/fd_frequency_group"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/radio_monthly"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Monthly"
+                                android:checked="true" />
+
+                            <RadioButton
+                                android:id="@+id/radio_quarterly"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Quarterly"
+                                android:checked="true" />
+
+                            <RadioButton
+                                android:id="@+id/radio_yearly"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Yearly" />
+                        </RadioGroup>
+
+                        <Button
+                            android:id="@+id/calculate_fd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calculate Maturity Amount"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/fd_result"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="FD Result will appear here"
+                            android:textSize="24sp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+
+                    <!-- Monthly Withdrawal Calculator Section -->
+                    <LinearLayout
+                        android:id="@+id/withdrawal_calculator_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Monthly Withdrawal Calculator"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="16dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Only Withdrawing, No addition of Money but Compounding Quarterly on the rest Money"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="10dp" />
+
+                        <EditText
+                            android:id="@+id/initial_amount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Investment/Initial Amount"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/interest_rate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Annual Interest Rate (%)"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/withdrawal_years"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Duration (Years)"
+                            android:inputType="number" />
+
+                        <EditText
+                            android:id="@+id/withdrawal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Monthly Withdrawal Amount"
+                            android:inputType="number" />
+
+                        <Button
+                            android:id="@+id/calculate_withdrawal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calculate Balance after Withdrawal"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/withdrawal_result"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Balance will appear here"
+                            android:textSize="24sp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+
+                    <!-- Loan Repayment Calculator Section -->
+                    <LinearLayout
+                        android:id="@+id/debt_repayment_calculator_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Loan Repayment Calculator"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="16dp" />
+
+                        <EditText
+                            android:id="@+id/debt_amount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter total Debt Amount"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/debt_rate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Annual Interest Rate (%)"
+                            android:inputType="numberDecimal" />
+
+                        <EditText
+                            android:id="@+id/monthly_payment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter the Monthly Payment Amount"
+                            android:inputType="number" />
+
+                        <Button
+                            android:id="@+id/calculate_loan_repayment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calculate Debt Repayment"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/debt_result"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Loan Repayment Result will appear here"
+                            android:textSize="24sp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Error Message -->
+    <TextView
+        android:id="@+id/error_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/calculator_container"
+        android:layout_marginTop="16dp"
+        android:padding="12dp"
+        android:background="@drawable/error_message_box"
+        android:textColor="#FF0000"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:visibility="gone"
+        tools:ignore="NotSibling" />
+
+    <!-- Footer Section -->
+    <TextView
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_height="63dp"
+        android:layout_alignParentBottom="true"
+        android:background="#007bff"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="© 2025 Finance Calculators by EKR | All Rights Reserved"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+
+</RelativeLayout>
