@@ -1,11 +1,11 @@
 <div align="center">
 
-<!-- Header Banner via Capsule Render (Camo-compatible) -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:203A43,100:2C5364&height=230&section=header&text=Money%20Management%20Calculator&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Institutional-Grade%20Personal%20Finance%20%26%20Analytical%20Forecasting%20Engine&descAlignY=58&descSize=16&animation=fadeIn" width="100%" alt="Money Management Calculator Banner"/>
+<!-- Header Banner via Capsule Render (Fixed XML/Camo-safe URL) -->
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;customColorList=6,11,20&amp;height=230&amp;section=header&amp;text=Money%20Management%20Calculator&amp;fontSize=42&amp;fontColor=ffffff&amp;fontAlignY=38&amp;desc=Personal%20Finance%20and%20Analytical%20Forecasting%20Engine&amp;descAlignY=58&amp;descSize=16&amp;animation=fadeIn" width="100%" alt="Money Management Calculator Banner"/>
 
 <!-- Dynamic Typing SVG -->
 <a href="https://github.com/Earth-Kumar-Roy/moneymgmtcalc-app">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=10B981&center=true&vCenter=true&width=750&lines=6+Specialized+Financial+Appraisal+Engines;SIP+%7C+Loan+EMI+%7C+Fixed+Deposit+%7C+SWP+%7C+Lumpsum+%7C+Debt+Closure;Built+Natively+for+Android+with+Java+%26+XML;Archival+Release%3A+Crafted+in+December+2024" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=18&amp;duration=3000&amp;pause=1000&amp;color=10B981&amp;center=true&amp;vCenter=true&amp;width=750&amp;lines=6+Specialized+Financial+Appraisal+Engines;SIP+%7C+Loan+EMI+%7C+Fixed+Deposit+%7C+SWP+%7C+Lumpsum+%7C+Debt+Closure;Built+Natively+for+Android+with+Java+%26+XML;Archival+Release%3A+Crafted+in+December+2024" alt="Typing SVG" />
 </a>
 
 <br/>
